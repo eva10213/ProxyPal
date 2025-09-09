@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>代理請求發送</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 左邊表單區 -->
+        <div class="left-panel">
+            <h1>代理請求發送</h1>
+            <form action="/proxy" method="post">
+                <label for="url">URL:</label>
+                <input type="text" id="url" name="url" placeholder="輸入要轉發的 URL">
+
+                <label for="method">Method:</label>
+                <select id="method" name="method">
+                    <option value="GET" selected>GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+
+                <label for="contentType">Content-Type:</label>
+                <select id="contentType" name="contentType">
+                    <option value="application/json">application/json</option>
+                    <option value="application/x-www-form-urlencoded">application/x-www-form-urlencoded</option>
+                    <option value="text/plain">text/plain</option>
+                </select>
+
+                <label for="data">Data:</label>
+                <textarea id="data" name="data" placeholder='{"key":"value"}'></textarea>
+
+                <label>Headers:</label>
+                <textarea id="data" name="headers" placeholder='{"key":"value"}'></textarea>
+                <input type="submit" value="送出">
+            </form>
+        </div>
+
+        <!-- 右邊顯示 response 區 -->
+        <div class="right-panel">
+            <h1>您的請求資訊</h1>
+            <h2>Proxy詳細資料:</h2>
+            <p><%= proxyInfo %></p>
+            <h2>請求回應:</h2>
+            <p><%= response %></p>
+
+        </div>
+    </div>
+
+
+</body>
+</html>
